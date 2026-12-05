@@ -1,0 +1,38 @@
+export type City = {
+  name: string;
+  location: {
+    latitude: number;
+    longitude: number;
+    zoom: number;
+  };
+};
+
+export type Host = {
+  id: number;
+  name: string;
+  isPro: boolean;
+  avatarUrl: string;
+};
+
+export type Offer = {
+  id: string;
+  title: string;
+  type: string;
+  price: number;
+  city: City;
+  location: {
+    latitude: number;
+    longitude: number;
+    zoom: number;
+  };
+  isFavorite: boolean;
+  isPremium: boolean;
+  rating: number;
+  previewImage: string;
+  images: string[];
+  description: string;
+  bedrooms: number;
+  maxAdults: number;
+  host: Host;
+  goods: string[];
+};

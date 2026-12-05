@@ -5,15 +5,10 @@ import FavoritesPage from '../favorites-page/favorites-page';
 import OfferPage from '../offer-page/offer-page';
 import NotFoundPage from '../not-found-page/not-found-page';
 import PrivateRoute from '../private-route/private-route';
-import { Offer } from '../../mocks/offers';
-
-type AppProps = {
-  offers: Offer[];
-};
 
 const isAuthorized = false;
 
-function App({ offers }: AppProps): JSX.Element {
+function App(): JSX.Element {
   return (
     <BrowserRouter>
       <Routes>
@@ -29,13 +24,13 @@ function App({ offers }: AppProps): JSX.Element {
           path="/favorites"
           element={
             <PrivateRoute isAuthorized={isAuthorized}>
-              <FavoritesPage offers={offers} />
+              <FavoritesPage />
             </PrivateRoute>
           }
         />
         <Route
           path="/offer/:id"
-          element={<OfferPage offers={offers} />}
+          element={<OfferPage />}
         />
         <Route
           path="*"
