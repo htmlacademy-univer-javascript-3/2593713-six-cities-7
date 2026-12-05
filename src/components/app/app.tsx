@@ -6,8 +6,6 @@ import OfferPage from '../offer-page/offer-page';
 import NotFoundPage from '../not-found-page/not-found-page';
 import PrivateRoute from '../private-route/private-route';
 
-const isAuthorized = false;
-
 function App(): JSX.Element {
   return (
     <BrowserRouter>
@@ -23,7 +21,7 @@ function App(): JSX.Element {
         <Route
           path="/favorites"
           element={
-            <PrivateRoute isAuthorized={isAuthorized}>
+            <PrivateRoute>
               <FavoritesPage />
             </PrivateRoute>
           }

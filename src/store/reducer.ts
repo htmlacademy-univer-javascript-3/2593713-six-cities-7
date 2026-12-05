@@ -1,18 +1,23 @@
 import { createReducer } from '@reduxjs/toolkit';
 import { Offer } from '../types/offer';
+import { User, AuthorizationStatus } from '../types/authorization';
 import { CityName } from '../constants';
-import { changeCity, fetchOffers } from './action';
+import { changeCity, fetchOffers, requireAuthorization, loadUser } from './action';
 
 type InitialState = {
   city: CityName;
   offers: Offer[];
   isOffersLoading: boolean;
+  authorizationStatus: AuthorizationStatus;
+  user: User | null;
 };
 
 const initialState: InitialState = {
   city: 'Paris',
   offers: [],
   isOffersLoading: false,
+  authorizationStatus: AuthorizationStatus.Unknown,
+  user: null,
 };
 
 const reducer = createReducer(initialState, (builder) => {
@@ -29,6 +34,12 @@ const reducer = createReducer(initialState, (builder) => {
     })
     .addCase(fetchOffers.rejected, (state) => {
       state.isOffersLoading = false;
+    })
+    .addCase(requireAuthorization, (state, action) => {
+      state.authorizationStatus = action.payload;
+    })
+    .addCase(loadUser, (state, action) => {
+      state.user = action.payload;
     });
 });
 

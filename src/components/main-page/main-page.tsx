@@ -1,4 +1,5 @@
-import { useMemo, useState } from 'react';
+import { MouseEvent, useMemo, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
 import OfferList from '../offer-list/offer-list';
 import Map from '../map/map';
@@ -7,15 +8,22 @@ import Sorting from '../sorting/sorting';
 import Spinner from '../spinner/spinner';
 import { CITIES, CityName, SortOption, SortType } from '../../constants';
 import { RootState } from '../../store';
-import { changeCity } from '../../store/action';
+import { changeCity, requireAuthorization } from '../../store/action';
+import { AuthorizationStatus } from '../../types/authorization';
+import { dropToken } from '../../services/token';
 
 function MainPage(): JSX.Element {
   const dispatch = useDispatch();
   const city = useSelector((state: RootState) => state.city);
   const offers = useSelector((state: RootState) => state.offers);
   const isOffersLoading = useSelector((state: RootState) => state.isOffersLoading);
+  const authorizationStatus = useSelector((state: RootState) => state.authorizationStatus);
+  const user = useSelector((state: RootState) => state.user);
   const [activeOfferId, setActiveOfferId] = useState<string | null>(null);
   const [sortType, setSortType] = useState<SortType>(SortOption.Popular);
+
+  const isAuthorized = authorizationStatus === AuthorizationStatus.Auth;
+  const favoriteCount = offers.filter((offer) => offer.isFavorite).length;
 
   const currentOffers = useMemo(
     () => offers.filter((offer) => offer.city.name === city),
@@ -39,6 +47,12 @@ function MainPage(): JSX.Element {
     dispatch(changeCity(nextCity));
   };
 
+  const handleSignOut = (evt: MouseEvent<HTMLAnchorElement>) => {
+    evt.preventDefault();
+    dropToken();
+    dispatch(requireAuthorization(AuthorizationStatus.NoAuth));
+  };
+
   return (
     <div className="page page--gray page--main">
       <header className="header">
@@ -50,21 +64,33 @@ function MainPage(): JSX.Element {
               </a>
             </div>
             <nav className="header__nav">
-              <ul className="header__nav-list">
-                <li className="header__nav-item user">
-                  <a className="header__nav-link header__nav-link--profile" href="#">
-                    <div className="header__avatar-wrapper user__avatar-wrapper">
-                    </div>
-                    <span className="header__user-name user__name">Oliver.conner@gmail.com</span>
-                    <span className="header__favorite-count">3</span>
-                  </a>
-                </li>
-                <li className="header__nav-item">
-                  <a className="header__nav-link" href="#">
-                    <span className="header__signout">Sign out</span>
-                  </a>
-                </li>
-              </ul>
+              {isAuthorized ? (
+                <ul className="header__nav-list">
+                  <li className="header__nav-item user">
+                    <Link className="header__nav-link header__nav-link--profile" to="/favorites">
+                      <div className="header__avatar-wrapper user__avatar-wrapper">
+                      </div>
+                      <span className="header__user-name user__name">{user?.email}</span>
+                      <span className="header__favorite-count">{favoriteCount}</span>
+                    </Link>
+                  </li>
+                  <li className="header__nav-item">
+                    <a className="header__nav-link" href="#" onClick={handleSignOut}>
+                      <span className="header__signout">Sign out</span>
+                    </a>
+                  </li>
+                </ul>
+              ) : (
+                <ul className="header__nav-list">
+                  <li className="header__nav-item user">
+                    <Link className="header__nav-link header__nav-link--profile" to="/login">
+                      <div className="header__avatar-wrapper user__avatar-wrapper">
+                      </div>
+                      <span className="header__login">Sign in</span>
+                    </Link>
+                  </li>
+                </ul>
+              )}
             </nav>
           </div>
         </div>
