@@ -1,16 +1,14 @@
 import { Link } from 'react-router-dom';
+import { useSelector } from 'react-redux';
 import ReviewForm from '../review-form/review-form';
 import ReviewsList from '../reviews-list/reviews-list';
 import Map from '../map/map';
 import OfferList from '../offer-list/offer-list';
 import { reviews } from '../../mocks/reviews';
-import { Offer } from '../../mocks/offers';
+import { getOffers } from '../../store/reducer';
 
-type OfferPageProps = {
-  offers: Offer[];
-};
-
-function OfferPage({ offers }: OfferPageProps): JSX.Element {
+function OfferPage(): JSX.Element {
+  const offers = useSelector(getOffers);
   const nearbyOffers = offers.slice(0, 3);
 
   return (

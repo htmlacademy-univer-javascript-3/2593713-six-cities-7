@@ -30,7 +30,7 @@ function App(): JSX.Element {
         />
         <Route
           path="/offer/:id"
-          element={<OfferPage offers={offers} />}
+          element={<OfferPage />}
         />
         <Route
           path="*"
