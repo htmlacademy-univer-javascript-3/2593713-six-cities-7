@@ -4,6 +4,7 @@ import OfferList from '../offer-list/offer-list';
 import Map from '../map/map';
 import CityList from '../city-list/city-list';
 import Sorting from '../sorting/sorting';
+import Spinner from '../spinner/spinner';
 import { CITIES, CityName, SortOption, SortType } from '../../constants';
 import { RootState } from '../../store';
 import { changeCity } from '../../store/action';
@@ -12,11 +13,12 @@ function MainPage(): JSX.Element {
   const dispatch = useDispatch();
   const city = useSelector((state: RootState) => state.city);
   const offers = useSelector((state: RootState) => state.offers);
+  const isOffersLoading = useSelector((state: RootState) => state.isOffersLoading);
   const [activeOfferId, setActiveOfferId] = useState<string | null>(null);
   const [sortType, setSortType] = useState<SortType>(SortOption.Popular);
 
   const currentOffers = useMemo(
-    () => offers.filter((offer) => offer.city === city),
+    () => offers.filter((offer) => offer.city.name === city),
     [offers, city]
   );
 
@@ -75,30 +77,34 @@ function MainPage(): JSX.Element {
             <CityList cities={CITIES} selectedCity={city} onCityClick={handleCityClick} />
           </section>
         </div>
-        <div className="cities">
-          <div className={`cities__places-container container${currentOffers.length === 0 ? ' cities__places-container--empty' : ''}`}>
-            {currentOffers.length > 0 ? (
-              <section className="cities__places places">
-                <h2 className="visually-hidden">Places</h2>
-                <b className="places__found">{currentOffers.length} places to stay in {city}</b>
-                <Sorting currentSort={sortType} onSortChange={setSortType} />
-                <OfferList offers={displayedOffers} onActiveOfferChange={setActiveOfferId} />
-              </section>
-            ) : (
-              <section className="cities__no-places">
-                <div className="cities__status-wrapper tabs__content">
-                  <b className="cities__status">No places to stay available</b>
-                  <p className="cities__status-description">We could not find any property available at the moment in {city}</p>
-                </div>
-              </section>
-            )}
-            <div className="cities__right-section">
+        {isOffersLoading ? (
+          <Spinner />
+        ) : (
+          <div className="cities">
+            <div className={`cities__places-container container${currentOffers.length === 0 ? ' cities__places-container--empty' : ''}`}>
               {currentOffers.length > 0 ? (
-                <Map offers={displayedOffers} activeOfferId={activeOfferId} />
-              ) : null}
+                <section className="cities__places places">
+                  <h2 className="visually-hidden">Places</h2>
+                  <b className="places__found">{currentOffers.length} places to stay in {city}</b>
+                  <Sorting currentSort={sortType} onSortChange={setSortType} />
+                  <OfferList offers={displayedOffers} onActiveOfferChange={setActiveOfferId} />
+                </section>
+              ) : (
+                <section className="cities__no-places">
+                  <div className="cities__status-wrapper tabs__content">
+                    <b className="cities__status">No places to stay available</b>
+                    <p className="cities__status-description">We could not find any property available at the moment in {city}</p>
+                  </div>
+                </section>
+              )}
+              <div className="cities__right-section">
+                {currentOffers.length > 0 ? (
+                  <Map offers={displayedOffers} activeOfferId={activeOfferId} />
+                ) : null}
+              </div>
             </div>
           </div>
-        </div>
+        )}
       </main>
     </div>
   );

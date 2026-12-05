@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Offer } from '../../mocks/offers';
+import { Offer } from '../../types/offer';
 
 type PlaceCardProps = {
   offer: Offer;
@@ -8,6 +8,7 @@ type PlaceCardProps = {
 
 function PlaceCard({ offer, onMouseEnter }: PlaceCardProps): JSX.Element {
   const { isPremium, previewImage, price, title, type, rating, isFavorite } = offer;
+  const displayType = type.charAt(0).toUpperCase() + type.slice(1);
 
   return (
     <article className="cities__card place-card" onMouseEnter={onMouseEnter}>
@@ -43,7 +44,7 @@ function PlaceCard({ offer, onMouseEnter }: PlaceCardProps): JSX.Element {
         <h2 className="place-card__name">
           <Link to={`/offer/${offer.id}`}>{title}</Link>
         </h2>
-        <p className="place-card__type">{type}</p>
+        <p className="place-card__type">{displayType}</p>
       </div>
     </article>
   );
