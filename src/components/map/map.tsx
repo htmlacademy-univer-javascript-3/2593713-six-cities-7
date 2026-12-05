@@ -25,8 +25,12 @@ function Map({ offers }: MapProps): JSX.Element {
       return;
     }
 
+    const defaultCenter: [number, number] = [52.38333, 4.9];
+
     const map = L.map(containerRef.current, {
-      center: [offers[0].location.latitude, offers[0].location.longitude],
+      center: offers.length > 0
+        ? [offers[0].location.latitude, offers[0].location.longitude]
+        : defaultCenter,
       zoom: 12,
     });
 
