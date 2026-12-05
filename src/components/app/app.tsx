@@ -19,7 +19,7 @@ function App({ offers }: AppProps): JSX.Element {
       <Routes>
         <Route
           path="/"
-          element={<MainPage offers={offers} />}
+          element={<MainPage />}
         />
         <Route
           path="/login"
