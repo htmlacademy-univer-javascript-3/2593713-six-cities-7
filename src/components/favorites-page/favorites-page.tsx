@@ -1,10 +1,10 @@
 import { Link } from 'react-router-dom';
 import { useSelector } from 'react-redux';
 import PlaceCard from '../place-card/place-card';
-import { RootState } from '../../store';
+import { selectOffers } from '../../store/selectors';
 
 function FavoritesPage(): JSX.Element {
-  const offers = useSelector((state: RootState) => state.offers);
+  const offers = useSelector(selectOffers);
   const favoriteOffers = offers.filter((offer) => offer.isFavorite);
   const cities = [...new Set(favoriteOffers.map((offer) => offer.city.name))];
 

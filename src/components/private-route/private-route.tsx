@@ -1,6 +1,6 @@
 import { useSelector } from 'react-redux';
 import { Navigate } from 'react-router-dom';
-import { RootState } from '../../store';
+import { selectAuthorizationStatus } from '../../store/selectors';
 import { AuthorizationStatus } from '../../types/authorization';
 import Spinner from '../spinner/spinner';
 
@@ -9,7 +9,7 @@ type PrivateRouteProps = {
 };
 
 function PrivateRoute({ children }: PrivateRouteProps): JSX.Element {
-  const authorizationStatus = useSelector((state: RootState) => state.authorizationStatus);
+  const authorizationStatus = useSelector(selectAuthorizationStatus);
 
   if (authorizationStatus === AuthorizationStatus.Auth) {
     return children;

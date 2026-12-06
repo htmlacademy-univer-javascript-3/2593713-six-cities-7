@@ -1,3 +1,5 @@
+import { memo } from 'react';
+
 function Spinner(): JSX.Element {
   return (
     <div className="spinner" role="status">
@@ -7,4 +9,5 @@ function Spinner(): JSX.Element {
   );
 }
 
-export default Spinner;
+const MemoizedSpinner = memo(Spinner);
+export default MemoizedSpinner;

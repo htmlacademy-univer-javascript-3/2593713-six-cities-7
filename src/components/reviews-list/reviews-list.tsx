@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import Review from '../review/review';
 import { Comment } from '../../types/comment';
 
@@ -18,4 +19,5 @@ function ReviewsList({ reviews }: ReviewsListProps): JSX.Element {
   );
 }
 
-export default ReviewsList;
+const MemoizedReviewsList = memo(ReviewsList);
+export default MemoizedReviewsList;

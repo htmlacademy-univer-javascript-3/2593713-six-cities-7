@@ -1,25 +1,28 @@
-import { MouseEvent } from 'react';
+import { memo, MouseEvent, useCallback } from 'react';
 import { Link } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
-import { RootState } from '../../store';
+import {
+  selectAuthorizationStatus,
+  selectUser,
+  selectFavoriteCount,
+} from '../../store/selectors';
 import { requireAuthorization } from '../../store/action';
 import { AuthorizationStatus } from '../../types/authorization';
 import { dropToken } from '../../services/token';
 
 function Header(): JSX.Element {
   const dispatch = useDispatch();
-  const authorizationStatus = useSelector((state: RootState) => state.authorizationStatus);
-  const user = useSelector((state: RootState) => state.user);
-  const offers = useSelector((state: RootState) => state.offers);
+  const authorizationStatus = useSelector(selectAuthorizationStatus);
+  const user = useSelector(selectUser);
+  const favoriteCount = useSelector(selectFavoriteCount);
 
   const isAuthorized = authorizationStatus === AuthorizationStatus.Auth;
-  const favoriteCount = offers.filter((offer) => offer.isFavorite).length;
 
-  const handleSignOut = (evt: MouseEvent<HTMLAnchorElement>) => {
+  const handleSignOut = useCallback((evt: MouseEvent<HTMLAnchorElement>) => {
     evt.preventDefault();
     dropToken();
     dispatch(requireAuthorization(AuthorizationStatus.NoAuth));
-  };
+  }, [dispatch]);
 
   return (
     <header className="header">
@@ -65,4 +68,5 @@ function Header(): JSX.Element {
   );
 }
 
-export default Header;
+const MemoizedHeader = memo(Header);
+export default MemoizedHeader;
