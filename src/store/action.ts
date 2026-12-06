@@ -8,3 +8,5 @@ export {
   postCommentAction,
 } from './offer-slice';
 export type { CommentData } from './offer-slice';
+export { fetchFavoritesAction, changeFavoriteStatusAction } from './favorites-slice';
+export type { ChangeFavoriteStatusData } from './favorites-slice';

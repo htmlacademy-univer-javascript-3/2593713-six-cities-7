@@ -24,6 +24,10 @@ export const selectAuthorizationStatus = (state: RootState): AuthorizationStatus
 
 export const selectUser = (state: RootState): User | null => state.user.user;
 
+export const selectFavoriteOffers = (state: RootState): Offer[] => state.favorites.favoriteOffers;
+
+export const selectIsFavoritesLoading = (state: RootState): boolean => state.favorites.isFavoritesLoading;
+
 export const selectOffersByCity = createSelector(
   [selectOffers, selectCity],
   (offers, city) => offers.filter((offer) => offer.city.name === city)

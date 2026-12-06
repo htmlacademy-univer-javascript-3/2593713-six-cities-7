@@ -1,5 +1,10 @@
 import { memo } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
+import { useDispatch, useSelector } from 'react-redux';
+import { AppDispatch } from '../../store';
+import { selectAuthorizationStatus } from '../../store/selectors';
+import { changeFavoriteStatusAction } from '../../store/action';
+import { AuthorizationStatus } from '../../types/authorization';
 import { Offer } from '../../types/offer';
 
 type PlaceCardProps = {
@@ -8,8 +13,19 @@ type PlaceCardProps = {
 };
 
 function PlaceCard({ offer, onMouseEnter }: PlaceCardProps): JSX.Element {
+  const dispatch = useDispatch<AppDispatch>();
+  const navigate = useNavigate();
+  const authorizationStatus = useSelector(selectAuthorizationStatus);
   const { isPremium, previewImage, price, title, type, rating, isFavorite } = offer;
   const displayType = type.charAt(0).toUpperCase() + type.slice(1);
+
+  const handleBookmarkClick = () => {
+    if (authorizationStatus !== AuthorizationStatus.Auth) {
+      navigate('/login');
+      return;
+    }
+    dispatch(changeFavoriteStatusAction({ offerId: offer.id, status: isFavorite ? 0 : 1 }));
+  };
 
   return (
     <article className="cities__card place-card" onMouseEnter={onMouseEnter}>
@@ -29,7 +45,7 @@ function PlaceCard({ offer, onMouseEnter }: PlaceCardProps): JSX.Element {
             <b className="place-card__price-value">&euro;{price}</b>
             <span className="place-card__price-text">&#47;&nbsp;night</span>
           </div>
-          <button className={`place-card__bookmark-button ${isFavorite ? 'place-card__bookmark-button--active' : ''} button`} type="button">
+          <button className={`place-card__bookmark-button ${isFavorite ? 'place-card__bookmark-button--active' : ''} button`} type="button" onClick={handleBookmarkClick}>
             <svg className="place-card__bookmark-icon" width="18" height="19">
               <use xlinkHref="#icon-bookmark"></use>
             </svg>

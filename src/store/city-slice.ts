@@ -2,6 +2,7 @@ import { createSlice, createAsyncThunk, PayloadAction } from '@reduxjs/toolkit';
 import type { AxiosInstance } from 'axios';
 import { Offer } from '../types/offer';
 import { CityName } from '../constants';
+import { changeFavoriteStatusAction } from './favorites-slice';
 
 export const fetchOffers = createAsyncThunk<Offer[], void, { extra: AxiosInstance }>(
   'data/fetchOffers',
@@ -42,6 +43,11 @@ export const citySlice = createSlice({
       })
       .addCase(fetchOffers.rejected, (state) => {
         state.isOffersLoading = false;
+      })
+      .addCase(changeFavoriteStatusAction.fulfilled, (state, action) => {
+        state.offers = state.offers.map((offer) =>
+          offer.id === action.payload.id ? action.payload : offer
+        );
       });
   },
 });
