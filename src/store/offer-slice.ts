@@ -2,6 +2,7 @@ import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 import type { AxiosInstance } from 'axios';
 import { Offer } from '../types/offer';
 import { Comment } from '../types/comment';
+import { changeFavoriteStatusAction } from './favorites-slice';
 
 export const fetchOfferAction = createAsyncThunk<Offer, string, { extra: AxiosInstance }>(
   'offer/fetchOffer',
@@ -79,6 +80,11 @@ export const offerSlice = createSlice({
       })
       .addCase(postCommentAction.fulfilled, (state, action) => {
         state.comments = [action.payload, ...state.comments];
+      })
+      .addCase(changeFavoriteStatusAction.fulfilled, (state, action) => {
+        if (state.offer && state.offer.id === action.payload.id) {
+          state.offer = action.payload;
+        }
       });
   },
 });

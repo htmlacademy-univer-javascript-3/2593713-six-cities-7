@@ -6,6 +6,7 @@ import Map from '../map/map';
 import CityList from '../city-list/city-list';
 import Sorting from '../sorting/sorting';
 import Spinner from '../spinner/spinner';
+import EmptyPlaces from '../empty-places/empty-places';
 import { CITIES, CityName, SortOption, SortType } from '../../constants';
 import {
   selectCity,
@@ -119,12 +120,7 @@ function MainPage(): JSX.Element {
                   <OfferList offers={displayedOffers} onActiveOfferChange={setActiveOfferId} />
                 </section>
               ) : (
-                <section className="cities__no-places">
-                  <div className="cities__status-wrapper tabs__content">
-                    <b className="cities__status">No places to stay available</b>
-                    <p className="cities__status-description">We could not find any property available at the moment in {city}</p>
-                  </div>
-                </section>
+                <EmptyPlaces city={city} />
               )}
               <div className="cities__right-section">
                 {currentOffers.length > 0 ? (
