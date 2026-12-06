@@ -1,8 +1,8 @@
 import Review from '../review/review';
-import { Review as ReviewType } from '../../mocks/reviews';
+import { Comment } from '../../types/comment';
 
 type ReviewsListProps = {
-  reviews: ReviewType[];
+  reviews: Comment[];
 };
 
 function ReviewsList({ reviews }: ReviewsListProps): JSX.Element {

@@ -1,11 +1,35 @@
 import { FormEvent, useState } from 'react';
+import { useDispatch } from 'react-redux';
+import { AppDispatch } from '../../store';
+import { postCommentAction } from '../../store/action';
 
-function ReviewForm(): JSX.Element {
+const MIN_COMMENT_LENGTH = 50;
+const MAX_COMMENT_LENGTH = 300;
+
+type ReviewFormProps = {
+  offerId: string;
+};
+
+function ReviewForm({ offerId }: ReviewFormProps): JSX.Element {
+  const dispatch = useDispatch<AppDispatch>();
   const [comment, setComment] = useState('');
   const [rating, setRating] = useState(0);
 
+  const isValid = rating > 0 && comment.length >= MIN_COMMENT_LENGTH && comment.length <= MAX_COMMENT_LENGTH;
+
   const handleSubmit = (evt: FormEvent<HTMLFormElement>) => {
     evt.preventDefault();
+    if (!isValid) {
+      return;
+    }
+
+    dispatch(postCommentAction({ offerId, comment, rating }))
+      .unwrap()
+      .then(() => {
+        setComment('');
+        setRating(0);
+      })
+      .catch(() => undefined);
   };
 
   return (
@@ -99,7 +123,7 @@ function ReviewForm(): JSX.Element {
         <p className="reviews__help">
           To submit review please make sure to set <span className="reviews__star">rating</span> and describe your stay with at least <b className="reviews__text-amount">50 characters</b>.
         </p>
-        <button className="reviews__submit form__submit button" type="submit" disabled>Submit</button>
+        <button className="reviews__submit form__submit button" type="submit" disabled={!isValid}>Submit</button>
       </div>
     </form>
   );
