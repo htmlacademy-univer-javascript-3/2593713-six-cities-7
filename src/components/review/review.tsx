@@ -1,7 +1,7 @@
-import { Review as ReviewType } from '../../mocks/reviews';
+import { Comment } from '../../types/comment';
 
 type ReviewProps = {
-  review: ReviewType;
+  review: Comment;
 };
 
 const formatDate = (date: string): string =>
