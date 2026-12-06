@@ -1,11 +1,17 @@
 import { configureStore } from '@reduxjs/toolkit';
-import { reducer } from './reducer';
+import { citySlice } from './city-slice';
+import { offerSlice } from './offer-slice';
+import { userSlice } from './user-slice';
 import { createAPI } from '../api';
 
 const api = createAPI();
 
 export const store = configureStore({
-  reducer,
+  reducer: {
+    city: citySlice.reducer,
+    offer: offerSlice.reducer,
+    user: userSlice.reducer,
+  },
   middleware: (getDefaultMiddleware) =>
     getDefaultMiddleware({
       thunk: { extraArgument: api },

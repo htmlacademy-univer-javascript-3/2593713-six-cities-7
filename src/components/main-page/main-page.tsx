@@ -1,4 +1,4 @@
-import { MouseEvent, useMemo, useState } from 'react';
+import { MouseEvent, useCallback, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
 import OfferList from '../offer-list/offer-list';
@@ -7,28 +7,31 @@ import CityList from '../city-list/city-list';
 import Sorting from '../sorting/sorting';
 import Spinner from '../spinner/spinner';
 import { CITIES, CityName, SortOption, SortType } from '../../constants';
-import { RootState } from '../../store';
+import {
+  selectCity,
+  selectIsOffersLoading,
+  selectAuthorizationStatus,
+  selectUser,
+  selectOffersByCity,
+  selectFavoriteCount,
+} from '../../store/selectors';
 import { changeCity, requireAuthorization } from '../../store/action';
 import { AuthorizationStatus } from '../../types/authorization';
 import { dropToken } from '../../services/token';
 
 function MainPage(): JSX.Element {
   const dispatch = useDispatch();
-  const city = useSelector((state: RootState) => state.city);
-  const offers = useSelector((state: RootState) => state.offers);
-  const isOffersLoading = useSelector((state: RootState) => state.isOffersLoading);
-  const authorizationStatus = useSelector((state: RootState) => state.authorizationStatus);
-  const user = useSelector((state: RootState) => state.user);
+  const city = useSelector(selectCity);
+  const isOffersLoading = useSelector(selectIsOffersLoading);
+  const authorizationStatus = useSelector(selectAuthorizationStatus);
+  const user = useSelector(selectUser);
+  const favoriteCount = useSelector(selectFavoriteCount);
   const [activeOfferId, setActiveOfferId] = useState<string | null>(null);
   const [sortType, setSortType] = useState<SortType>(SortOption.Popular);
 
   const isAuthorized = authorizationStatus === AuthorizationStatus.Auth;
-  const favoriteCount = offers.filter((offer) => offer.isFavorite).length;
 
-  const currentOffers = useMemo(
-    () => offers.filter((offer) => offer.city.name === city),
-    [offers, city]
-  );
+  const currentOffers = useSelector(selectOffersByCity);
 
   const displayedOffers = useMemo(() => {
     switch (sortType) {
@@ -43,9 +46,9 @@ function MainPage(): JSX.Element {
     }
   }, [currentOffers, sortType]);
 
-  const handleCityClick = (nextCity: CityName) => {
+  const handleCityClick = useCallback((nextCity: CityName) => {
     dispatch(changeCity(nextCity));
-  };
+  }, [dispatch]);
 
   const handleSignOut = (evt: MouseEvent<HTMLAnchorElement>) => {
     evt.preventDefault();

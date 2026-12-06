@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import PlaceCard from '../place-card/place-card';
 import { Offer } from '../../types/offer';
 
@@ -20,4 +21,5 @@ function OfferList({ offers, onActiveOfferChange }: OfferListProps): JSX.Element
   );
 }
 
-export default OfferList;
+const MemoizedOfferList = memo(OfferList);
+export default MemoizedOfferList;

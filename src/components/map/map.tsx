@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { memo, useEffect, useRef } from 'react';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import { Offer } from '../../types/offer';
@@ -70,4 +70,5 @@ function Map({ offers, activeOfferId, className = 'cities__map map' }: MapProps)
   return <div className={className} ref={containerRef}></div>;
 }
 
-export default Map;
+const MemoizedMap = memo(Map);
+export default MemoizedMap;

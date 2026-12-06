@@ -8,7 +8,14 @@ import ReviewsList from '../reviews-list/reviews-list';
 import Map from '../map/map';
 import OfferList from '../offer-list/offer-list';
 import Spinner from '../spinner/spinner';
-import { AppDispatch, RootState } from '../../store';
+import { AppDispatch } from '../../store';
+import {
+  selectOffer,
+  selectIsOfferLoading,
+  selectNearbyOffers,
+  selectComments,
+  selectAuthorizationStatus,
+} from '../../store/selectors';
 import {
   fetchOfferAction,
   fetchNearbyOffersAction,
@@ -20,11 +27,11 @@ function OfferPage(): JSX.Element {
   const { id } = useParams();
   const dispatch = useDispatch<AppDispatch>();
 
-  const offer = useSelector((state: RootState) => state.offer);
-  const isOfferLoading = useSelector((state: RootState) => state.isOfferLoading);
-  const nearbyOffers = useSelector((state: RootState) => state.nearbyOffers);
-  const comments = useSelector((state: RootState) => state.comments);
-  const authorizationStatus = useSelector((state: RootState) => state.authorizationStatus);
+  const offer = useSelector(selectOffer);
+  const isOfferLoading = useSelector(selectIsOfferLoading);
+  const nearbyOffers = useSelector(selectNearbyOffers);
+  const comments = useSelector(selectComments);
+  const authorizationStatus = useSelector(selectAuthorizationStatus);
 
   const isAuthorized = authorizationStatus === AuthorizationStatus.Auth;
 

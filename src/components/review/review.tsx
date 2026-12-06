@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import { Comment } from '../../types/comment';
 
 type ReviewProps = {
@@ -30,4 +31,5 @@ function Review({ review }: ReviewProps): JSX.Element {
   );
 }
 
-export default Review;
+const MemoizedReview = memo(Review);
+export default MemoizedReview;

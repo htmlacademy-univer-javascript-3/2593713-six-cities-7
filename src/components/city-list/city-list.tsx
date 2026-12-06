@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import { CityName } from '../../constants';
 
 type CityListProps = {
@@ -27,4 +28,5 @@ function CityList({ cities, selectedCity, onCityClick }: CityListProps): JSX.Ele
   );
 }
 
-export default CityList;
+const MemoizedCityList = memo(CityList);
+export default MemoizedCityList;

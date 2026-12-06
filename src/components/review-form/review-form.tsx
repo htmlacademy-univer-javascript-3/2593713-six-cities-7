@@ -1,4 +1,4 @@
-import { FormEvent, useState } from 'react';
+import { memo, FormEvent, useState } from 'react';
 import { useDispatch } from 'react-redux';
 import { AppDispatch } from '../../store';
 import { postCommentAction } from '../../store/action';
@@ -129,4 +129,5 @@ function ReviewForm({ offerId }: ReviewFormProps): JSX.Element {
   );
 }
 
-export default ReviewForm;
+const MemoizedReviewForm = memo(ReviewForm);
+export default MemoizedReviewForm;
