@@ -18,6 +18,7 @@ function PlaceCard({ offer, onMouseEnter }: PlaceCardProps): JSX.Element {
   const authorizationStatus = useSelector(selectAuthorizationStatus);
   const { isPremium, previewImage, price, title, type, rating, isFavorite } = offer;
   const displayType = type.charAt(0).toUpperCase() + type.slice(1);
+  const ratingWidth = `${Math.round(rating) * 20}%`;
 
   const handleBookmarkClick = () => {
     if (authorizationStatus !== AuthorizationStatus.Auth) {
@@ -54,7 +55,7 @@ function PlaceCard({ offer, onMouseEnter }: PlaceCardProps): JSX.Element {
         </div>
         <div className="place-card__rating rating">
           <div className="place-card__stars rating__stars">
-            <span style={{ width: `${rating * 20}%` }}></span>
+            <span style={{ width: ratingWidth }}></span>
             <span className="visually-hidden">Rating</span>
           </div>
         </div>

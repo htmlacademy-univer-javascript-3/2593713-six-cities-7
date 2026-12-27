@@ -12,6 +12,10 @@ function LoginPage(): JSX.Element {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
 
+  const isEmailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  const isPasswordValid = /[a-zA-Z]/.test(password) && /\d/.test(password);
+  const isFormValid = isEmailValid && isPasswordValid;
+
   if (authorizationStatus === AuthorizationStatus.Auth) {
     return <Navigate to="/" />;
   }
@@ -64,7 +68,7 @@ function LoginPage(): JSX.Element {
                   onChange={(evt) => setPassword(evt.target.value)}
                 />
               </div>
-              <button className="login__submit form__submit button" type="submit">Sign in</button>
+              <button className="login__submit form__submit button" type="submit" disabled={!isFormValid}>Sign in</button>
             </form>
           </section>
           <section className="locations locations--login locations--current">

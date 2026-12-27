@@ -19,6 +19,12 @@ export const selectNearbyOffers = (state: RootState): Offer[] => state.offer.nea
 
 export const selectComments = (state: RootState): Comment[] => state.offer.comments;
 
+export const selectSortedComments = createSelector([selectComments], (comments) =>
+  [...comments]
+    .sort((a, b) => Date.parse(b.date) - Date.parse(a.date))
+    .slice(0, 10)
+);
+
 export const selectAuthorizationStatus = (state: RootState): AuthorizationStatus =>
   state.user.authorizationStatus;
 
