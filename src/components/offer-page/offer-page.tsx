@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { useParams } from 'react-router-dom';
+import { useParams, useNavigate } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
 import Header from '../header/header';
 import NotFoundPage from '../not-found-page/not-found-page';
@@ -13,24 +13,26 @@ import {
   selectOffer,
   selectIsOfferLoading,
   selectNearbyOffers,
-  selectComments,
+  selectSortedComments,
   selectAuthorizationStatus,
 } from '../../store/selectors';
 import {
   fetchOfferAction,
   fetchNearbyOffersAction,
   fetchCommentsAction,
+  changeFavoriteStatusAction,
 } from '../../store/action';
 import { AuthorizationStatus } from '../../types/authorization';
 
 function OfferPage(): JSX.Element {
   const { id } = useParams();
+  const navigate = useNavigate();
   const dispatch = useDispatch<AppDispatch>();
 
   const offer = useSelector(selectOffer);
   const isOfferLoading = useSelector(selectIsOfferLoading);
   const nearbyOffers = useSelector(selectNearbyOffers);
-  const comments = useSelector(selectComments);
+  const comments = useSelector(selectSortedComments);
   const authorizationStatus = useSelector(selectAuthorizationStatus);
 
   const isAuthorized = authorizationStatus === AuthorizationStatus.Auth;
@@ -50,6 +52,14 @@ function OfferPage(): JSX.Element {
   if (!offer) {
     return <NotFoundPage />;
   }
+
+  const handleBookmarkClick = () => {
+    if (!isAuthorized) {
+      navigate('/login');
+      return;
+    }
+    dispatch(changeFavoriteStatusAction({ offerId: offer.id, status: offer.isFavorite ? 0 : 1 }));
+  };
 
   const typeLabel = offer.type.charAt(0).toUpperCase() + offer.type.slice(1);
   const bedroomsLabel = `${offer.bedrooms} Bedroom${offer.bedrooms > 1 ? 's' : ''}`;
@@ -82,11 +92,11 @@ function OfferPage(): JSX.Element {
                 <h1 className="offer__name">
                   {offer.title}
                 </h1>
-                <button className="offer__bookmark-button button" type="button">
+                <button className={`offer__bookmark-button${offer.isFavorite ? ' offer__bookmark-button--active' : ''} button`} type="button" onClick={handleBookmarkClick}>
                   <svg className="offer__bookmark-icon" width="31" height="33">
                     <use xlinkHref="#icon-bookmark"></use>
                   </svg>
-                  <span className="visually-hidden">To bookmarks</span>
+                  <span className="visually-hidden">{offer.isFavorite ? 'In bookmarks' : 'To bookmarks'}</span>
                 </button>
               </div>
               <div className="offer__rating rating">
@@ -148,7 +158,7 @@ function OfferPage(): JSX.Element {
               </section>
             </div>
           </div>
-          <Map offers={nearbyOffers} className="offer__map map" />
+          <Map offers={[offer, ...nearbyOffers]} activeOfferId={offer.id} className="offer__map map" />
         </section>
         <div className="container">
           <section className="near-places places">

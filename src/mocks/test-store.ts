@@ -14,7 +14,8 @@ export const mockAPI = new MockAdapter(api);
 export const createAppStore = (
   authorizationStatus: AuthorizationStatus = AuthorizationStatus.NoAuth,
   user: User | null = null,
-  offers: Offer[] = []
+  offers: Offer[] = [],
+  favoriteOffers: Offer[] = []
 ) =>
   configureStore({
     reducer: {
@@ -29,6 +30,6 @@ export const createAppStore = (
       city: { city: 'Paris', offers, isOffersLoading: false },
       offer: { offer: null, isOfferLoading: true, nearbyOffers: [], comments: [] },
       user: { authorizationStatus, user },
-      favorites: { favoriteOffers: [], isFavoritesLoading: false },
+      favorites: { favoriteOffers, isFavoritesLoading: false },
     },
   });

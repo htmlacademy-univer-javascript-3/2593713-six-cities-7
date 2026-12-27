@@ -29,10 +29,14 @@ export const makeOffer = (id = '1', isFavorite = false): Offer => ({
   goods: ['Wi-Fi', 'Heating', 'Kitchen'],
 });
 
-export const makeComment = (id = '1', text = 'A quiet cozy and picturesque place.'): Comment => ({
+export const makeComment = (
+  id = '1',
+  text = 'A quiet cozy and picturesque place.',
+  date = '2019-04-24'
+): Comment => ({
   id,
   comment: text,
-  date: '2019-04-24',
+  date,
   rating: 4,
   user: {
     id: 1,

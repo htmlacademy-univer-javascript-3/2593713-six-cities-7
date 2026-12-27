@@ -14,14 +14,19 @@ function ReviewForm({ offerId }: ReviewFormProps): JSX.Element {
   const dispatch = useDispatch<AppDispatch>();
   const [comment, setComment] = useState('');
   const [rating, setRating] = useState(0);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [error, setError] = useState('');
 
   const isValid = rating > 0 && comment.length >= MIN_COMMENT_LENGTH && comment.length <= MAX_COMMENT_LENGTH;
 
   const handleSubmit = (evt: FormEvent<HTMLFormElement>) => {
     evt.preventDefault();
-    if (!isValid) {
+    if (!isValid || isSubmitting) {
       return;
     }
+
+    setIsSubmitting(true);
+    setError('');
 
     dispatch(postCommentAction({ offerId, comment, rating }))
       .unwrap()
@@ -29,7 +34,12 @@ function ReviewForm({ offerId }: ReviewFormProps): JSX.Element {
         setComment('');
         setRating(0);
       })
-      .catch(() => undefined);
+      .catch(() => {
+        setError('Failed to submit the review. Please try again.');
+      })
+      .finally(() => {
+        setIsSubmitting(false);
+      });
   };
 
   return (
@@ -42,6 +52,7 @@ function ReviewForm({ offerId }: ReviewFormProps): JSX.Element {
           value="5"
           id="5-stars"
           type="radio"
+          disabled={isSubmitting}
           checked={rating === 5}
           onChange={() => setRating(5)}
         />
@@ -57,6 +68,7 @@ function ReviewForm({ offerId }: ReviewFormProps): JSX.Element {
           value="4"
           id="4-stars"
           type="radio"
+          disabled={isSubmitting}
           checked={rating === 4}
           onChange={() => setRating(4)}
         />
@@ -72,6 +84,7 @@ function ReviewForm({ offerId }: ReviewFormProps): JSX.Element {
           value="3"
           id="3-stars"
           type="radio"
+          disabled={isSubmitting}
           checked={rating === 3}
           onChange={() => setRating(3)}
         />
@@ -87,6 +100,7 @@ function ReviewForm({ offerId }: ReviewFormProps): JSX.Element {
           value="2"
           id="2-stars"
           type="radio"
+          disabled={isSubmitting}
           checked={rating === 2}
           onChange={() => setRating(2)}
         />
@@ -102,6 +116,7 @@ function ReviewForm({ offerId }: ReviewFormProps): JSX.Element {
           value="1"
           id="1-star"
           type="radio"
+          disabled={isSubmitting}
           checked={rating === 1}
           onChange={() => setRating(1)}
         />
@@ -117,13 +132,15 @@ function ReviewForm({ offerId }: ReviewFormProps): JSX.Element {
         name="review"
         placeholder="Tell how was your stay, what you like and what can be improved"
         value={comment}
+        disabled={isSubmitting}
         onChange={(evt) => setComment(evt.target.value)}
       />
       <div className="reviews__button-wrapper">
         <p className="reviews__help">
           To submit review please make sure to set <span className="reviews__star">rating</span> and describe your stay with at least <b className="reviews__text-amount">50 characters</b>.
         </p>
-        <button className="reviews__submit form__submit button" type="submit" disabled={!isValid}>Submit</button>
+        {error ? <p className="reviews__error">{error}</p> : null}
+        <button className="reviews__submit form__submit button" type="submit" disabled={!isValid || isSubmitting}>Submit</button>
       </div>
     </form>
   );

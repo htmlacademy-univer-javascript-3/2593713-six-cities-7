@@ -39,11 +39,26 @@ describe('LoginPage', () => {
     );
 
     await userEvent.type(screen.getByPlaceholderText('Email'), 'user@example.com');
-    await userEvent.type(screen.getByPlaceholderText('Password'), 'secret');
+    await userEvent.type(screen.getByPlaceholderText('Password'), 'secret1');
     await userEvent.click(screen.getByRole('button', { name: 'Sign in' }));
 
     await waitFor(() =>
       expect(store.getState().user.authorizationStatus).toBe(AuthorizationStatus.Auth)
     );
+  });
+
+  it('should keep the submit button disabled while the password is invalid', async () => {
+    render(
+      <Provider store={createAppStore(AuthorizationStatus.NoAuth)}>
+        <MemoryRouter>
+          <LoginPage />
+        </MemoryRouter>
+      </Provider>
+    );
+
+    await userEvent.type(screen.getByPlaceholderText('Email'), 'user@example.com');
+    await userEvent.type(screen.getByPlaceholderText('Password'), 'secret');
+
+    expect(screen.getByRole('button', { name: 'Sign in' })).toBeDisabled();
   });
 });
